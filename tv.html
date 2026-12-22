@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Televizyon</title>
+<style>
+  /* Eski TV tarayicilari icin sade CSS */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #14181f; color: #fff; font-family: Arial, sans-serif; text-align: center; padding: 2vh 2vw; }
+  h1 { font-size: 6vh; line-height: 10vh; }
+  #kanallar { overflow: hidden; }
+  a {
+    float: left; width: 23%; margin: 1vh 1%; height: 24vh; line-height: 22vh;
+    border: 1vh solid transparent; border-radius: 18px;
+    color: #fff; text-decoration: none; font-weight: bold; font-size: 3.6vw; white-space: nowrap;
+  }
+  a:hover, a:focus { border-color: #ffd84d; outline: none; }
+  p { font-size: 3.4vh; line-height: 7vh; color: #d5dbe5; }
+  b { color: #ffd84d; }
+  @media (max-width: 700px) { a { width: 48%; height: 14vh; line-height: 12vh; font-size: 7vw; } }
+</style>
+</head>
+<body>
+<h1>Hangi kanalı izleyelim?</h1>
+<!-- Kanal eklemek ya da cikarmak icin bu satirlari degistir -->
+<div id="kanallar">
+  <a style="background:#b3261e" href="https://www.tv8.com.tr/canli-yayin">TV8</a>
+  <a style="background:#1f5fbf" href="https://www.kanald.com.tr/canli-yayin">Kanal D</a>
+  <a style="background:#a64b00" href="https://www.atv.com.tr/canli-yayin">ATV</a>
+  <a style="background:#9c1f5c" href="https://www.showtv.com.tr/canli-yayin">Show TV</a>
+  <a style="background:#6a3bb0" href="https://www.startv.com.tr/canli-yayin">Star TV</a>
+  <a style="background:#0b7285" href="https://www.nowtv.com.tr/canli-yayin">NOW</a>
+  <a style="background:#2b6e3f" href="https://www.tabii.com/tr/watch/live/trt1?trackId=150002">TRT 1</a>
+  <a style="background:#8a5a00" href="https://www.tv2.com.tr/canli-yayin">tv2</a>
+  <a style="background:#26608a" href="https://www.kanal7.com/canli-izle">Kanal 7</a>
+  <a style="background:#566173" href="https://www.beyaztv.com.tr/canli-yayin">Beyaz TV</a>
+  <a style="background:#a02828" href="https://www.trthaber.com/canli-yayin-izle/trt-haber/">TRT Haber</a>
+  <a style="background:#2f6f6a" href="https://www.ntv.com.tr/canli-yayin/ntv">NTV</a>
+</div>
+<p>Buraya dönmek için kumandadaki <b>GERİ</b> tuşuna bas.</p>
+<script>
+// Kumandanin ok tuslariyla gezme (eski tarayicilar icin sade JS)
+var d = document.getElementById("kanallar").getElementsByTagName("a");
+d[0].focus();
+document.addEventListener("keydown", function (e) {
+  var sutun = window.innerWidth <= 700 ? 2 : 4;
+  var adim = { 37: -1, 38: -sutun, 39: 1, 40: sutun }[e.keyCode];
+  if (!adim || e.altKey) return;
+  e.preventDefault();
+  var simdi = -1;
+  for (var i = 0; i < d.length; i++) if (d[i] === document.activeElement) simdi = i;
+  var hedef = d[simdi < 0 ? 0 : simdi + adim];
+  if (hedef) hedef.focus();
+});
+</script>
+</body>
+</html>
